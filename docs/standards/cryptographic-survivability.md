@@ -12,14 +12,15 @@ NIST finalized the first three post-quantum cryptography standards in August 202
 - FIPS 204 — ML-DSA for digital signatures;
 - FIPS 205 — SLH-DSA for digital signatures.
 
-NIST says organizations should begin migration now. Its current PQC project overview uses the transition timeline in draft NIST IR 8547 and states that NIST will deprecate and ultimately remove quantum-vulnerable algorithms from its standards by 2035, with higher-risk systems moving earlier. IR 8547 itself remains a draft transition document as of 2026.
+NIST IR 8547, finalized on October 27, 2026, describes the transition away from quantum-vulnerable cryptographic standards. NIST's PQC transition guidance identifies 2035 as a removal horizon, with higher-risk systems moving earlier. NIST CSWP 39-upd1, finalized on June 29, 2026, provides complementary operational guidance for achieving crypto agility.
 
 The 2035 date is a migration/deprecation horizon. It is **not** a prediction of when a cryptographically relevant quantum computer will exist.
 
 References:
 
 - https://csrc.nist.gov/Projects/Post-Quantum-Cryptography
-- https://csrc.nist.gov/pubs/ir/8547/ipd
+- https://csrc.nist.gov/pubs/ir/8547/final
+- https://csrc.nist.gov/pubs/cswp/39/upd1/considerations-for-achieving-crypto-agility/final
 - https://www.nccoe.nist.gov/applied-cryptography/migration-to-pqc
 
 ## Security objective
