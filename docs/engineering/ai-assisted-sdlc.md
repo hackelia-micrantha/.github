@@ -51,6 +51,26 @@ Review -> Compound
 
 This is not a mandatory waterfall. A failed verification, new constraint, or unresolved assumption may return work to an earlier phase. Escalation is preferable to silently widening scope, authority, or assumptions.
 
+## Buckets of work and nested coordination loops
+
+A **bucket of work** is an outcome-oriented grouping of related stories and tasks, comparable to an Agile epic. In the Micrantha gardening metaphor, a bucket directs finite effort and resources toward something worth growing. Use the existing [work-item taxonomy](../standards/labels.md), not a parallel tracker, label, or mandatory workflow schema. Small standalone tasks need not acquire an artificial parent.
+
+The model composes existing loops at three levels:
+
+- **Portfolio:** orient, prioritize, allocate capacity, and reassess competing outcomes.
+- **Bucket:** reconcile the accepted outcome, scope, dependencies, completion evidence and existing child work; select eligible increments, coordinate execution, and reconcile results.
+- **Increment:** execute and verify a bounded story or task under the [agent execution contract](./agent-execution-contract.md), including applicable review, retry and escalation gates.
+
+For AI-assisted work, humans may perform coordination with model assistance. In an AI-native workflow, a supervisor may propose decomposition, schedule independent eligible increments, and reconcile evidence within existing authorization. Neither mode changes the acceptance or effect-authority requirements.
+
+Project only relevant bucket intent, constraints, dependency state and acceptance criteria into each phase or task context. Retain references to the existing parent work item and durable run state rather than copying entire histories. On completion, interruption or detour exit, reconcile the parent objective and select the next eligible transition. Do not silently turn discoveries into new objectives.
+
+Parallel execution requires independent mutation scopes, satisfied dependencies, sufficient capacity and preserved verification independence. Reassess when resource limits, unresolved risk, repeated failures or context pressure make further investment unjustified; continue, simplify, defer or stop as appropriate. A bucket is a coordination and context boundary, not a security boundary, grant, or permission to merge or deploy.
+
+Close the bucket only when its outcome and required evidence are verified, not merely because child issues have closed. Apply [Compound Engineering](./compound-engineering.md) to reusable lessons without duplicating task-level learning or automatically promoting observations into guidance.
+
+Evaluate the approach against existing delivery evidence where available: objective drift, context growth, repeated interventions, verification retries, and completed outcomes. Benefits are hypotheses until measured; do not add instrumentation or runtime structures solely to adopt the metaphor.
+
 ## Phase-local context
 
 Do not depend on one continuously growing chat or model context as the canonical SDLC state.
