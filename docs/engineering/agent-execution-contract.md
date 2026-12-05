@@ -477,6 +477,8 @@ Do not create a second workflow or policy runtime merely to implement this docum
 
 A long-running run is complete only when it reaches a terminal state or an explicitly reported blocked/escalated state.
 
+Before declaring a substantive objective Done, reconcile its applicable checklist steps and acceptance criteria against attributable evidence for the exact subject. Record sign-off by the responsible verifier and acceptance authority where required, using existing review, qualification and approval records. Distinguish verified, unmet, unverified, inapplicable with rationale, and explicitly authorized deferral. Material subject changes invalidate affected evidence. A checked item, model self-attestation or sign-off is not an independent review or grant of further effect authority. Trivial work needs no separate durable checklist.
+
 Normal successful closeout reports:
 
 - outcome achieved;
