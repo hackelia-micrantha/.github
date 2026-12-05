@@ -71,6 +71,8 @@ Close the bucket only when its outcome and required evidence are verified, not m
 
 Evaluate the approach against existing delivery evidence where available: objective drift, context growth, repeated interventions, verification retries, and completed outcomes. Benefits are hypotheses until measured; do not add instrumentation or runtime structures solely to adopt the metaphor.
 
+A path is a route toward an accepted engineering objective. A step is a bounded action, decision, verification or acceptance transition on that path. Where a path is known, make its actionable steps available, including dependencies, ownership and any applicable authority boundary. Represent steps in an existing plan, issue checklist or run record rather than requiring a separate artifact. Paths may branch, converge, change with evidence or contain exploratory steps; preserve the accepted objective and gates. Link applicable shared Definition of Done instead of duplicating it in each work item.
+
 ## Phase-local context
 
 Do not depend on one continuously growing chat or model context as the canonical SDLC state.
