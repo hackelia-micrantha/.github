@@ -1,6 +1,6 @@
 # Release and versioning standard
 
-A release is an accountable statement that a specific source revision produced identified artifacts or deployment state with declared support, compatibility, and security properties.
+A release is an accountable statement about a specific source revision, identified artifacts or deployment state, with declared support, compatibility, and security properties. An immutable source tag is not by itself a binary release, deployment or support assertion.
 
 ## Release authority
 
@@ -56,7 +56,7 @@ Apply the [branching and integration standard](branching-and-integration.md).
 - Stable releases normally identify **explicitly admitted source commits** on the supported `main` line, with immutable admission identity and verified review/validation evidence; mere reachability, tree equivalence, or presence as intermediate integrated ancestry is insufficient. A documented maintenance branch may own a separate admitted supported release line.
 - Protect or restrict release tags according to repository risk.
 - Use annotated or signed tags when authenticity requirements justify them.
-- Do not move or overwrite published stable tags.
+- Preserve all existing immutable tags; do not move, overwrite or delete them as part of publication cleanup.
 - Feature/milestone tags are optional immutable checkpoints for materially useful integrated states; ordinary merged features do not require tags.
 - A feature/milestone tag does not imply release, deployment, support, or maturity authority unless separately declared.
 - Record hotfix and maintenance branch policy where supported versions diverge.
@@ -76,7 +76,7 @@ Release artifacts should be:
 
 For mobile, native, container, Nix, package-registry, and provider-adapter releases, validate installation or consumption through the supported channel.
 
-When implementation source is intentionally private, apply the [source exposure and distribution standard](source-exposure-and-distribution.md). Public package definitions must consume immutable reviewed release artifacts rather than requiring exported buildable implementation source, unless an explicit documented exception changes that posture.
+When implementation source is intentionally private, apply the [source exposure and distribution standard](source-exposure-and-distribution.md). Do not publish new public executable binaries or export private implementation to support a public package. Preserve intentionally public source packages and historical artifact verification under that standard.
 
 For command-line tools, apply the [CLI interoperability standard](cli-interoperability.md) and its [CLI design/UX guidance](cli-design-and-ux.md). The supported package or release artifact must contain the same executable contract and section-1 man page validated by CI. Release identity, packaging, SBOMs, provenance, signatures, and rollback remain governed by this release standard, not a separate CLI-specific release process.
 
@@ -138,7 +138,9 @@ Missing applicable CLI interoperability or cross-transport contract evidence is 
 
 The authoritative implementation repository owns product or contract release identity. Community, website, adapter, and distribution repositories publish their own packaging or integration releases without redefining upstream component maturity.
 
-For a private-canonical/public-distribution topology, the public distribution surface must be independently consumable without private-repository credentials and must preserve traceability to the authorized canonical revision and immutable artifact.
+For a private-canonical/public-community topology, published contracts and source packages must remain independently usable without private-repository credentials where applicable. Private executables may be delivered only through authorized access-controlled distribution. Historical public binary artifacts retain their original traceability and verification evidence.
+
+Separate tag creation and read-only qualification from binary publication. Retire obsolete public binary publishers and dispatch dependencies without discarding applicable build, package, security, provenance or compatibility checks. Source cleanup alone does not revoke historical-ref execution, reruns, or publication authority; verify the operational controls separately. Do not test denial by performing a real public executable upload.
 
 When GitHub and GitLab both participate, document which repository or registry is authoritative for source, tags, packages, release notes, and mirrors. Mirrors must not create conflicting release histories.
 

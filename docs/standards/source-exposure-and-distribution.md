@@ -12,6 +12,12 @@ Public source is not inherently insecure, and private source is not a security b
 4. Repository visibility and distribution authority are separate concerns. A public distribution repository may expose interfaces, documentation, metadata, and verified artifacts without becoming the canonical implementation repository.
 5. Release artifacts are product interfaces. Their contents must be intentional, minimal, inspectable, and validated after packaging.
 
+## Distribution policy
+
+New public executable binary releases are retired across Micrantha projects. Preserve existing immutable Git tags, authorized future source-tag creation, intentional public source and source-oriented packages, public specifications and independently verifiable contract material. Historical public binaries and their verification records are not withdrawn by this policy; any withdrawal requires a separately authorized migration and review.
+
+Classify actual package contents and destination visibility, not just workflow names or archive extensions. A source package, static website, contract archive or non-executable evidence is not inherently a binary release. Hold ambiguous executable payloads for explicit classification. Use reviewed immutable source identities and authorized access-controlled distribution for private executable packages. This policy does not grant publication, credential, deployment or repository mutation authority.
+
 ## Repository roles
 
 Projects may use one repository or a split topology depending on risk and product requirements.
@@ -20,7 +26,7 @@ Projects may use one repository or a split topology depending on risk and produc
 
 Use when source availability is an explicit project property or when broad review, ecosystem contribution, portability, and inspectability outweigh implementation-disclosure concerns.
 
-The public repository may own implementation, tags, releases, packages, and documentation directly.
+The public repository may own implementation, source tags, intentionally public source packages, and documentation directly. Public executable binary releases are historical, not a new publication channel.
 
 ### Private canonical + public distribution project
 
@@ -30,14 +36,17 @@ Recommended topology:
 
 ```text
 private canonical repository
-  -> reviewed release revision
-  -> hardened build/release pipeline
-  -> signed/provenance-linked artifacts
-  -> public distribution repository
-  -> package managers / Nix flakes / consumers
+  -> reviewed immutable source tag
+  -> hardened build and verification
+  -> authorized access-controlled artifact distribution
+  -> authorized consumers
+
+reviewed public material
+  -> public community repository
+  -> contracts, documentation, intentionally public source and verification evidence
 ```
 
-The private canonical repository owns implementation truth and release authorization. The public distribution repository owns the public installation and verification surface without redefining upstream implementation maturity.
+The private canonical repository owns implementation truth and release authorization. The public community repository owns only explicitly published material without redefining upstream maturity. Do not promise executable installation to unauthenticated users when no approved public package exists.
 
 ## Public distribution surface
 
@@ -56,11 +65,11 @@ A public distribution repository should expose the minimum complete consumer con
 
 It should not automatically receive implementation source, internal architecture, private tests, security regression corpora, unpublished vulnerability research, defensive heuristics, operator credentials, internal build metadata, or other material merely because it is useful during development.
 
-## Binary-oriented public packaging
+## Historical binary-oriented public packaging
 
-When a project intentionally keeps implementation private, public package definitions must consume reviewed release artifacts rather than rebuilding from exported implementation source.
+Existing binary-oriented public package definitions and their verification records remain historical compatibility surfaces. Do not extend them into new public executable releases or export private implementation source. Where existing public binaries remain available, verify their immutable identities using the existing contract.
 
-For Nix, prefer a flake that:
+For historical binary-oriented Nix packages, verify the flake:
 
 - fetches an immutable versioned release artifact;
 - pins its cryptographic hash;
@@ -69,7 +78,7 @@ For Nix, prefer a flake that:
 - is consumed through committed `flake.lock` state in downstream systems;
 - does not require access to the canonical private repository at evaluation or build time.
 
-A source-building public flake is incompatible with an intentional private-implementation boundary because it necessarily publishes the buildable source.
+A source-building public flake remains valid for intentionally public source. Do not export previously private implementation to make such a flake possible. Private package builds and access-controlled caches require their own qualification and authorization.
 
 ## Release artifact contract
 
@@ -157,14 +166,15 @@ Record material decisions in the repository architecture or an ADR/RFC when the 
 
 ## Release readiness
 
-For projects using a private canonical + public distribution topology, release readiness additionally requires:
+For projects using a private canonical + public community topology, release readiness additionally requires the applicable controls below. Apply historical binary checks only to historical binary artifacts, not as a mandate for new public binaries:
 
 - the public artifact corresponds to an explicitly authorized canonical revision;
 - no private implementation source is unintentionally included in the distribution repository or artifact;
-- package definitions consume immutable reviewed artifacts rather than unpublished source;
+- package definitions consume authorized immutable reviewed artifacts or intentionally public source, without exporting unpublished implementation;
 - signatures/checksums/provenance identify the exact artifact;
 - public documentation accurately describes supported contracts without exposing unnecessary internals;
 - downstream consumers pin an immutable version or lock state;
+- no tag creation, tag-push, manual dispatch or promotion path introduces new public executable binary releases; historical workflow definitions and existing publication authority require separate operational verification;
 - required operator documentation, including man pages for CLIs, is packaged with the release;
 - prior public-source history and residual disclosure are understood when performing a visibility cutover.
 
