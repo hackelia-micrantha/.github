@@ -23,6 +23,21 @@ These concerns stay separate because they answer different questions:
 
 Conversation history may help reconstruct context, but it is not canonical run state when correctness, recovery, authority, or later transitions depend on that state.
 
+## Objective continuity vocabulary
+
+The following terms describe work within the existing execution graph; they do not introduce new states, transitions, or effect authority.
+
+| Term | Meaning |
+| --- | --- |
+| Convergence | Progress toward the accepted objective and its observable completion criteria. |
+| Excursion | Necessary, bounded exploration with an exit condition and a parent transition to resume. |
+| Drift | Unintended departure from the authorized objective. |
+| Dormancy | Deliberate temporary deferral with resumable context preserved. |
+| Pruning | Deliberate termination of unnecessary work, without implied deletion authority. |
+| Realignment | Return to the eligible transition of the intended objective at a safe checkpoint. |
+
+Use the existing continue, simplify, defer, and stop decisions. Reactivation reconciles dormant work against current authority, evidence, dependencies, and remaining budgets before resuming. Preserve required prerequisites, waiting transitions, and uncertain-effect reconciliation; neither pruning nor realignment bypasses a gate or cancels shared operations. Quiescence retains its runtime-specific meaning. Existing machine-readable state and observation classifications remain unchanged.
+
 ## Implementation design heuristics
 
 For coding, refactoring, and code-review transitions, use repository-accepted architecture and language/runtime idioms first. Apply clean-code and SOLID principles where they address concrete needs: cohesive responsibilities, clear names and control flow, explicit contracts and dependencies, testable boundaries, and low coupling. Reuse established design patterns when actual variation or integration seams justify them.
