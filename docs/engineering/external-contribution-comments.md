@@ -6,16 +6,16 @@
 
 This convention is **primarily for substantive review findings** submitted to third-party pull requests, including inline review comments and review summaries. Apply it to external issue/discussion proposals as well, but prioritize review clarity over boilerplate.
 
-For each independently actionable review finding, explain the failure mode in plain language first, then identify the exact affected code/contract, evidence, severity or impact when justified, and the smallest actionable correction or test. Avoid repeating the same ELI5 paragraph on every inline comment: a distinct short explanation for each material finding is better; a review summary may group related findings under one opening. No ELI5 section is required for an approval with no substantive findings or a purely administrative review reply.
+For each independently actionable review finding, explain the failure mode in plain language first, then identify the exact affected code/contract, evidence, severity or impact when justified, and the smallest actionable correction or test. Avoid repeating the same plain-language paragraph on every inline comment: a distinct short explanation for each material finding is better; a review summary may group related findings under one opening. No plain-language section is required for an approval with no substantive findings or a purely administrative review reply.
 
-Do not add an ELI5 prefix to internal-only review output unless the user or owning project explicitly requests it.
+Do not add an plain-language prefix to internal-only review output unless the user or owning project explicitly requests it.
 
 ## Required prefix
 
 Start each substantive external contribution with:
 
 ```markdown
-### Explain it like I'm five
+### Explain it to a human
 
 [One to three short sentences explaining the problem, why it matters, or the proposed improvement in everyday language.]
 
@@ -23,6 +23,8 @@ Start each substantive external contribution with:
 
 [Evidence, precise findings, reproduction, proposal, caveats, and actionable request.]
 ```
+
+Apply the [human-first GitHub writing convention](../../CONTRIBUTING.md#issue-simplicity-and-update-discipline): use blank lines, descriptive headings, and short concrete examples when useful. Omit internal agent coordination metadata from external comments unless it is relevant, safe to disclose, and appropriate for the destination.
 
 The plain-language explanation must be accurate and professional. Prefer straightforward language; use an analogy only when it helps. Avoid unexplained acronyms, condescension, or implying that a proposed test has been executed.
 
@@ -39,9 +41,9 @@ For very short follow-up acknowledgments or administrative replies with no subst
 
 ## Example
 
-### Explain it like I'm five
+### Explain it to a human
 
-A guard saying “stop” does not prove the robot stopped. We need to check what the robot actually did.
+A denial verdict alone does not prove an operation was prevented. Verify that the executor produced no side effects.
 
 ### Technical details
 
