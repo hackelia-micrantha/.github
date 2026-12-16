@@ -8,7 +8,7 @@ This convention is **primarily for substantive review findings** submitted to th
 
 For each independently actionable review finding, explain the failure mode in plain language first, then identify the exact affected code/contract, evidence, severity or impact when justified, and the smallest actionable correction or test. Avoid repeating the same plain-language paragraph on every inline comment: a distinct short explanation for each material finding is better; a review summary may group related findings under one opening. No plain-language section is required for an approval with no substantive findings or a purely administrative review reply.
 
-Do not add an plain-language prefix to internal-only review output unless the user or owning project explicitly requests it.
+Internal reviews follow the shared human-first writing convention, but do not require the named introductory heading unless the user or owning project requests it.
 
 ## Required prefix
 
