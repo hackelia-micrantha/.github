@@ -86,7 +86,7 @@ Resolve review findings before merging.
 
 ---
 
-<sub>Agent context: Phase: review · Disposition: CONTINUE · Gate: independent review</sub>
+<sub>Agent context: Objective: capability admission · Disposition: CONTINUE</sub>
 ```
 
 This is illustrative, not a mandatory comment template or a claim of completed work. Preserve the existing issue structure below and destination-specific contribution requirements.
