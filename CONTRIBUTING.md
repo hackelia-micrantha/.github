@@ -60,11 +60,43 @@ Every new or materially groomed issue **begins its body** with **"Explain it to 
 
 **Default mental model: Why + Outcome + Done + Links.** A reader should grasp the issue within about 30 seconds and an implementer should still know what counts as complete. Prefer one short outcome paragraph, two to five observable criteria, and a compact tracking block; roughly 300 words is a *soft readability target*, never a cap on material constraints or security evidence. Omit irrelevant sections instead of generating boilerplate. For genuinely complex work, keep the issue as the index and link the authoritative QART/RFC/ADR, specification, PR, CI result, or child issues. Preserve any necessary security, failure, compatibility, rollback, evidence, and authority requirements.
 
+**Human-first GitHub writing.** Apply this to issues, pull request descriptions, and substantive comments. Lead with the outcome, problem, or decision in plain language. Use descriptive headings and blank lines between distinct concepts, short paragraphs, and bullets for related facts. For a non-obvious behavior or failure mode, include a small concrete example before deeper technical detail. Keep essential decisions, blockers, scope, and verification in the main body. Do not force headings on short single-concept replies.
+
+**Agent context is supplementary.** When useful, move agent coordination terminology (objective, phase, disposition, pending gate, or evidence reference) to a compact optional footer separated by a horizontal rule, normally one or two lines. Do not duplicate the body, hide material constraints, disclose restricted information, or treat metadata as authority. Use links or a collapsible details section for lengthy supporting evidence. A footer does not justify an otherwise unnecessary comment.
+
+For example, a substantive progress comment could read:
+
+```markdown
+**Status: Awaiting review**
+
+The executor now rejects expired permissions before performing an action.
+
+**Example**
+
+A request queued for 90 seconds with a 60-second grant is rejected
+without writing a file.
+
+**Verification**
+
+Local regression tests passed. Independent review is pending.
+
+**Next step**
+
+Resolve review findings before merging.
+
+---
+
+<sub>Agent context: Phase: review · Disposition: CONTINUE · Gate: independent review</sub>
+```
+
+This is illustrative, not a mandatory comment template or a claim of completed work. Preserve the existing issue structure below and destination-specific contribution requirements.
+
 **Progressive detail, not more mandatory sections.** Explain work as **Human → Behavioral contract → Architectural impact → Verification → Done**. In **What needs to change**, include only material behavior/invariants, architectural responsibilities/interfaces/trust boundaries, and the verification approach. A reader should know what changes, where it belongs, what must not break, and how it will be proven. Link a spec, ADR, PR, or test evidence for deeper detail instead of copying it.
 
 **Agile quality heuristics, not bureaucracy.** Use **INVEST** (Independent, Negotiable, Valuable, Estimable, Small, Testable) to review executable slices; negotiability never weakens accepted safety or compatibility. Use the **Three Cs** (Card, Conversation, Confirmation): a compact issue, preserved substantive discussion, and objective acceptance. **Readiness** (clear outcome, ownership, dependencies, verification) is advisory, not an automatic approval gate. Keep issue-specific acceptance criteria separate from the repository's shared **Definition of Done**; do not copy shared CI, review, security, or documentation checklists into every ticket. Spikes, epics, security intake, and decisions are not forced into user-story form.
 
 **Architecture-aware vertical slices and risk-shaped verification.** Mention only affected interface, application, domain/policy, infrastructure/adapter, and cross-cutting security/operational boundaries. Prefer a bounded outcome crossing necessary layers over one issue per technical layer. Use [the existing test pyramid](docs/standards/testing.md) to choose the **lowest faithful** unit/component, contract, integration, system, or release/operational test, adding higher-level evidence when real boundaries cannot be proven below. Include meaningful negative, security, migration, and recovery cases. No universal ratio, mandatory test-type checklist, or unearned pass claim.
+
 **One current state, minimal comments.** Keep status, blockers, remaining work, and the smallest useful evidence links in the existing issue body. Routine "working", "still green", SHA-only, timestamp-only, and repeated progress updates do not warrant comments. Use PR review threads for code discussion, dedicated decisions for architecture, and comments for substantive human discussion or accountable decisions. Do not erase historical comments, accepted decisions, or evidence; consolidate the *current summary*, not the audit trail. Reconcile state only when it materially changes, and do not overwrite concurrent edits or repeat failed writes blindly.
 
 **Funnel rather than duplicate.** Reuse the existing owning issue and canonical milestone/epic/roadmap. Link external authoritative detail instead of copying logs, long CI timelines, architectural deliberation, or PR descriptions into issue bodies. Do not create a new issue, status tracker, template variation, or automation merely to summarize another artifact. Preserve distinct independently executable outcomes instead of combining unrelated work to reduce counts.
